@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="newsletter.css" />
 </head>
 <body>
   <!-- Global Header -->
@@ -375,16 +376,10 @@
         <div class="nl-left">
           <p class="nl-eyebrow">Newsletter</p>
           <h3 class="nl-title">Subscribe to get updated</h3>
-          <p class="nl-text">Stay informed about our latest services, health tips, and medical updates.</p>
+          <p class="nl-text">Warrant present garrets limited cordial in inquiry to. Supported me sweetness behaviour shameless excellent so arranging.</p>
         </div>
         <div class="nl-right">
-          <form id="newsletter-form" class="newsletter-form">
-            <div class="form-group">
-              <input type="email" id="newsletter-email" placeholder="Enter your email" required>
-              <button type="submit" class="btn btn-ghost nl-btn">Subscribe</button>
-            </div>
-            <div id="newsletter-message" class="form-message"></div>
-          </form>
+          <a href="#" class="btn btn-ghost nl-btn">Get Started</a>
         </div>
       </div>
     </div>
@@ -448,51 +443,6 @@
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
   <script src="script.js"></script>
-
-  <script>
-    $(document).ready(function() {
-      // Auto update year in footer
-      $('#year').text(new Date().getFullYear());
-
-      // Newsletter form submission
-      $('#newsletter-form').on('submit', function(e) {
-        e.preventDefault();
-        const email = $('#newsletter-email').val();
-        const $message = $('#newsletter-message');
-        
-        // Simple email validation
-        if (!email || !email.includes('@')) {
-          $message.html('Please enter a valid email address').addClass('error');
-          return;
-        }
-
-        // Simulated API call - replace with your actual API endpoint
-        setTimeout(function() {
-          $message.html('Thank you for subscribing!').addClass('success').removeClass('error');
-          $('#newsletter-email').val('');
-        }, 1000);
-      });
-
-      // Footer link hover effects
-      $('.footer-list a').hover(
-        function() {
-          $(this).stop().animate({ paddingLeft: '10px' }, 200);
-        },
-        function() {
-          $(this).stop().animate({ paddingLeft: '0' }, 200);
-        }
-      );
-
-      // Social media links hover effect
-      $('.social').hover(
-        function() {
-          $(this).stop().animate({ opacity: 0.7 }, 200);
-        },
-        function() {
-          $(this).stop().animate({ opacity: 1 }, 200);
-        }
-      );
-    });
-  </script>
+  <script src="newsletter.js"></script>
 </body>
 </html>
